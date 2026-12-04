@@ -1,0 +1,42 @@
+============================================================================
+INTELLIGENT COURIER PLANNING SYSTEM — COMPLETE EXECUTION TRACE
+============================================================================
+
+[PHASE 1] NETWORK & MANIFEST SUMMARY
+  City Graph       : 7 nodes, 11 bidirectional roads
+  Incoming Parcels : 8 packages | Vehicle Max Capacity: 20 kg
+
+[PHASE 2A] PACKAGE PRIORITIZATION (Merge Sort: Priority -> Deadline -> Value)
+  ID     Dest   Prio   Deadline(h)   Weight(kg)   Value($)
+  -------------------------------------------------------
+  P03    C6     1      3             8            70      
+  P07    C6     1      3             4            40      
+  P01    C4     1      4             6            50      
+  P05    C5     1      4             5            45      
+  P06    C3     2      5             7            55      
+  P02    C2     2      6             4            30      
+  P04    C1     3      8             3            25      
+  P08    C2     3      10            2            15      
+
+[PHASE 2B] OPTIMIZED PACKING PLAN (0/1 Knapsack DP | Capacity = 20 kg)
+  -> Load P03 | Dest: C6 | Weight: 8 kg | Value: $70
+  -> Load P07 | Dest: C6 | Weight: 4 kg | Value: $40
+  -> Load P05 | Dest: C5 | Weight: 5 kg | Value: $45
+  -> Load P04 | Dest: C1 | Weight: 3 kg | Value: $25
+  Total Weight Loaded : 20 / 20 kg
+  Total Cargo Value   : $180
+  DP Matrix Size      : 9 x 21 (Optimal DP[8][20] = 180)
+
+[PHASE 3A] ALL-PAIRS SHORTEST PATH MATRIX (Dijkstra's Algorithm)
+  From\To |  Depot     C1     C5     C6
+  -------------------------------------
+  Depot   |    0.0    4.0   13.0   16.0
+  C1      |    4.0    0.0    9.0   14.0
+  C5      |   13.0    9.0    0.0    5.0
+  C6      |   16.0   14.0    5.0    0.0
+
+[PHASE 3B] ORDERED DELIVERY ROUTE (Nearest-Neighbor TSP + 2-Opt)
+  Unique Active Stops : ['C1', 'C5', 'C6']
+  Stop Visit Order    : Depot -> C1 -> C5 -> C6 -> Depot
+  Full Road Traversal : Depot -> C1 -> C4 -> C5 -> C6 -> C3 -> Depot
+  Total Route Length  : 34.00 km
